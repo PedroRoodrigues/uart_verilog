@@ -14,7 +14,7 @@ module uart_tx #(
 	output reg tx_busy									// Busy tx signal
 );
 
-	localparam CLK_PER_BIT = CLK / BAUD_RATE;		//	Number of clocks cycles per bit
+	localparam CLK_PER_BIT = CLK / BAUD_RATE;		//	Number of clock cycles per bit
 
 	//FSM states
 	localparam s_IDLE 	= 3'b000;					// Waiting for tx_start				
