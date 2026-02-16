@@ -25,10 +25,10 @@ module uart_tx #(
 	
 	//Local parameters 
 	reg [2:0] 	current_state, next_state;			// FSM current state
-	reg [15:0] 	clk_count, 		next_clk_count;	// Clock count for sync with clk_per_bit
-	reg [2:0] 	bit_index, 		next_bit_index;	// Index for data array
-	reg [7:0] 	data_temp, 		next_data_temp;	// Carry the original data
-	reg 			next_tx_line, 	next_tx_busy;		// Tx output and tx busy signals
+	reg [15:0] 	clk_count, 		next_clk_count;		// Clock count for sync with clk_per_bit
+	reg [2:0] 	bit_index, 		next_bit_index;		// Index for data array
+	reg [7:0] 	data_temp, 		next_data_temp;		// Carry the original data
+	reg 			next_tx_line, 	next_tx_busy;	// Tx output and tx busy signals
 	
 	
 	always @(posedge clk or negedge rst_n) begin	// fsm block for state update
@@ -49,24 +49,24 @@ module uart_tx #(
 		end
 	end
 	
-	always @(*) begin										// FSM block for state transitions
+	always @(*) begin											// FSM block for state transitions
 		next_state = current_state;
 
 		case(current_state)
 			
-			s_IDLE: begin									// Wait for the start bit
+			s_IDLE: begin										// Wait for the start bit
 				if(tx_start == 1'b1) begin
 					next_state = s_START;
 				end
 			end
 			
-			s_START: begin									// Holds start bit for the duration of CLK_PER_BIT
+			s_START: begin										// Holds start bit for the duration of CLK_PER_BIT
 				if(clk_count >= CLK_PER_BIT - 1) begin
 					next_state = s_DATA;
 				end
 			end
 			
-			s_DATA: begin									// Transition to s_stop after 8-bits are sent
+			s_DATA: begin										// Transition to s_stop after 8-bits are sent
 				if((clk_count >= CLK_PER_BIT - 1) && (bit_index == 7)) begin
 					next_state = s_STOP;
 				end
@@ -86,7 +86,7 @@ module uart_tx #(
 	
 	end
 	
-	always @(*) begin										// FSM block for state outputs
+	always @(*) begin											// FSM block for state outputs
 			// Default assigments to previne latches
 			next_clk_count = clk_count;
 			next_bit_index = bit_index;
